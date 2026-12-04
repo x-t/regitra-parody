@@ -308,7 +308,7 @@ The project is licensed under [MPL-2.0](LICENSE). Some of site's content is from
 
 Old versions of Regitra Parody (before commit `dbd479f` on Sep 17, 2023) do not come with a license and therefore by default all rights are reserved. While I will not retroactively add a license to this code, I will not enforce any infringements made in good faith.
 
-The official content database used in [regitra.pages.dev](regitra.pages.dev) is not shared and closed.
+The official content database used in [regitra.zxyz.me](regitra.zxyz.me) is not shared and closed.
 
 While the design is made to mimic the official State Enterprise Regitra's exam interface, this project was built from the ground up without using the code from the official interface.
 
@@ -318,11 +318,11 @@ This project has no affiliation with State Enterprise Regitra.
 
 ### Contributing
 
-While the project is in a completed state, contributions may be considered. Development builds are seen in the `next` branch, with the subsequent domain [next.regitra.pages.dev](https://next.regitra.pages.dev/) for the preview.
+While the project is in a completed state, contributions may be considered. Development builds are seen in the `next` branch, with the subsequent domain [next.regitra.zxyz.me](https://next.regitra.zxyz.me/) for the preview.
 
 Your commits must be [signed](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) and signed-off.
 
-By signing off you agree to the terms of the [Developer Certificate of Origin](#developer-certificate-of-origin) as well as that your code could be used under a different license and will be used in the closed binary distribution found in [regitra.pages.dev](regitra.pages.dev) or any of its domains.
+By signing off you agree to the terms of the [Developer Certificate of Origin](#developer-certificate-of-origin) as well as that your code could be used under a different license and will be used in the closed binary distribution found in [regitra.zxyz.me](regitra.zxyz.me) or any of its domains.
 
 The content database is not shared and closed, any contributions must be done privately. You can find my contact [here](https://x-t.github.io/).
 

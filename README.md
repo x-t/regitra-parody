@@ -5,7 +5,7 @@
 
 This video, but in real life. Also in Lithuania, not UK.
 
-Go take a test, I'm sure you'll ~~not~~ pass: [regitra.pages.dev](https://regitra.pages.dev).
+Go take a test, I'm sure you'll ~~not~~ pass: [regitra.zxyz.me](https://regitra.zxyz.me).
 
 Hitchhiker's guide: [for the hackers](HITCHHIKERS_GUIDE.md).
 
