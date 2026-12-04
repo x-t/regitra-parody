@@ -5,7 +5,7 @@
 
 A "game" based on this video. Also for the Lithuanian theory test, not the UK.
 
-Go take a test, I'm sure you'll ~~not~~ pass: [regitra.pages.dev](https://regitra.pages.dev).
+Go take a test, I'm sure you'll ~~not~~ pass: [regitra.zxyz.me](https://regitra.zxyz.me).
 
 Hitchhiker's guide: [for the hackers](HITCHHIKERS_GUIDE.md).
 
