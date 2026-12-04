@@ -1,0 +1,63 @@
+# Copyright (C) zxyz 2026
+# This Source Code Form is subject to the terms
+# of the Mozilla Public License, v. 2.0. If a
+# copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+name: Build and publish
+
+on:
+  push:
+    branches: [next]
+  workflow_dispatch:
+
+env:
+  DATABASE_URL: https://git.zxyz.me/zed/regitra-db/releases/download/2026-12-04/next.db
+
+jobs:
+  publish:
+    runs-on: docker
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends \
+            libsqlite3-dev libcjson-dev libvips-dev clang make pkg-config
+
+      - name: Compile Rhodonite
+        run: make -C rhodonite
+
+      - name: Download web dependencies
+        run: npm i
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Get database
+        env:
+          DB_TOKEN: ${{ secrets.DB_TOKEN }}
+        run: |
+          curl -fsSL -H "Authorization: token $DB_TOKEN" -o rhodonite/content.db "$DATABASE_URL"
+
+      - name: Build backend
+        run: |
+          cd rhodonite
+          ./rhodonite build -t $(($(nproc --all) + 1))
+
+      - name: Merge frontend and backend
+        run: mv ./rhodonite/artifacts dist/
+
+      # crate serves the "pages-next" branch at next.regitra.zxyz.me
+      - name: Publish to the pages-next branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          git init -q -b pages-next
+          git add -A
+          git -c user.name="Forgejo Actions" -c user.email="actions@git.zxyz.me" \
+            commit -q -m "Build of ${GITHUB_SHA}"
+          git push -f "https://actions:${TOKEN}@git.zxyz.me/${GITHUB_REPOSITORY}.git" pages-next
